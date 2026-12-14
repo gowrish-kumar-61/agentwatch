@@ -1,0 +1,14 @@
+[Unit]
+Description=agentwatch power sensor, live
+After=network-online.target
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/pw
+EnvironmentFile=/home/ubuntu/aw/.aw_env
+ExecStart=/usr/bin/python3 -u power.py watch --out data/alerts --also /home/ubuntu/aw/data/live.db
+Restart=always
+RestartSec=30
+StandardOutput=append:/home/ubuntu/pw/watch.log
+StandardError=append:/home/ubuntu/pw/watch.log
+[Install]
+WantedBy=multi-user.target

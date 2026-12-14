@@ -1,0 +1,24 @@
+[Unit]
+Description=placewatch %i: read-only watcher, no credentials (enable placewatch@wikipedia and placewatch@huggingface)
+After=network-online.target
+[Service]
+DynamicUser=yes
+StateDirectory=placewatch-%i
+# code lives in /opt/placewatch, owned by root
+ExecStart=/usr/bin/python3 -u /opt/placewatch/placewatch.py run --only %i --state /var/lib/placewatch-%i/place.json --since 2026-12-11T02:10:00Z
+Restart=always
+RestartSec=60
+Nice=15
+CPUWeight=20
+MemoryMax=400M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target

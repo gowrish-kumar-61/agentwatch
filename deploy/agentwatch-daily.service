@@ -1,0 +1,13 @@
+[Unit]
+Description=agentwatch daily digest, STIX export and data minimisation
+[Service]
+Type=oneshot
+User=agentwatch
+WorkingDirectory=/opt/agentwatch
+EnvironmentFile=/opt/agentwatch/.aw_env
+ExecStart=/usr/bin/python3 -u agentwatch.py --db data/live.db daily --out data/digests --raw-hours 96 --enrich-limit 200
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agentwatch/data
+ProtectHome=true
+PrivateTmp=true

@@ -1,0 +1,18 @@
+[Unit]
+Description=agentwatch live collector
+After=network-online.target
+[Service]
+User=agentwatch
+WorkingDirectory=/opt/agentwatch
+# file holding GITHUB_TOKEN=<fine-grained, read-only, public repos>; chmod 600
+EnvironmentFile=/opt/agentwatch/.aw_env
+ExecStart=/usr/bin/python3 -u agentwatch.py --db data/live.db live --lag-min 10 --step-min 10
+Restart=always
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/agentwatch/data
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
