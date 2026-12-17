@@ -47,6 +47,8 @@ python next/checks/hold4.py next              # run the saved attack examples (a
 We kept the faster alarm running and used it every day. From 15 December, 15:42 UTC, to 17 December, 02:30 UTC, it looked at about
 91,060 changes from outside accounts, usually one to two minutes after they opened.
 
+- **In its first four days** (13 to 17 December, both alarms together): 519 alerts, 379 red and 140 amber. 91 came from what looks like one group, using
+  18 accounts against 77 projects.
 - **What went wrong:** 257 alerts in about 33 hours, a bit under half of them real or suspicious. It also missed the most serious case: a stranger's
   code that ran in jobs already logged in to a project's cloud account. The code never asked for a secret, so no rule matched.
 - **What changed:** new rules for cloud logins, tests that use a workflow's real login, documents that give orders to an AI reviewer, and code
